@@ -1,0 +1,707 @@
+/* Advanced Cash Management Animations & Effects */
+:root {
+  --primary-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --success-gradient: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+
+  --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.4);
+
+  --border-radius-sm: 0.375rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: 0.75rem;
+  --border-radius-xl: 1rem;
+
+  --transition-fast: 0.15s ease-out;
+  --transition-medium: 0.3s ease-out;
+  --transition-slow: 0.5s ease-out;
+  --transition-bounce: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Advanced Keyframe Animations */
+@keyframes cash-flow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes money-counter {
+  0% {
+    transform: scale(1) rotateY(0deg);
+  }
+  50% {
+    transform: scale(1.1) rotateY(180deg);
+  }
+  100% {
+    transform: scale(1) rotateY(360deg);
+  }
+}
+
+@keyframes vault-open {
+  0% {
+    transform: perspective(1000px) rotateY(0deg);
+    box-shadow: var(--shadow-medium);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(-15deg);
+    box-shadow: var(--shadow-heavy);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@keyframes cash-register {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes receipt-print {
+  0% {
+    transform: translateY(100%) scaleY(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(50%) scaleY(0.5);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0%) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes coin-flip {
+  0% {
+    transform: rotateY(0deg) translateY(0px);
+  }
+  25% {
+    transform: rotateY(90deg) translateY(-10px);
+  }
+  50% {
+    transform: rotateY(180deg) translateY(-15px);
+  }
+  75% {
+    transform: rotateY(270deg) translateY(-10px);
+  }
+  100% {
+    transform: rotateY(360deg) translateY(0px);
+  }
+}
+
+@keyframes balance-scale {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes cash-drawer {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes security-scan {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes report-generate {
+  0% {
+    transform: scale(0.8) rotate(-5deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cash-flow-particles {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.8;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) rotate(90deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-30px) translateX(-5px) rotate(180deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translateY(-15px) translateX(8px) rotate(270deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(360deg);
+    opacity: 0.8;
+  }
+}
+
+/* Advanced Background Effects */
+.caja-hero-background {
+  position: relative;
+  overflow: hidden;
+}
+
+.caja-hero-background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1) 0%,
+    rgba(5, 150, 105, 0.1) 25%,
+    rgba(59, 130, 246, 0.1) 50%,
+    rgba(29, 78, 216, 0.1) 75%,
+    rgba(34, 197, 94, 0.1) 100%
+  );
+  background-size: 400% 400%;
+  animation: morphing-gradient 8s ease-in-out infinite;
+}
+
+.caja-hero-background::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(34, 197, 94, 0.2) 0%, transparent 50%);
+  animation: cash-flow 6s ease-in-out infinite;
+}
+
+/* Floating Cash Particles */
+.floating-cash-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cash-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(45deg, #10b981, #059669);
+  border-radius: 50%;
+  animation: cash-flow-particles 10s ease-in-out infinite;
+}
+
+.cash-particle:nth-child(1) {
+  top: 20%;
+  left: 20%;
+  animation-delay: 0s;
+}
+.cash-particle:nth-child(2) {
+  top: 60%;
+  left: 80%;
+  animation-delay: 2s;
+}
+.cash-particle:nth-child(3) {
+  top: 80%;
+  left: 40%;
+  animation-delay: 4s;
+}
+.cash-particle:nth-child(4) {
+  top: 40%;
+  left: 60%;
+  animation-delay: 6s;
+}
+.cash-particle:nth-child(5) {
+  top: 10%;
+  left: 70%;
+  animation-delay: 1s;
+}
+.cash-particle:nth-child(6) {
+  top: 70%;
+  left: 30%;
+  animation-delay: 3s;
+}
+
+/* Advanced Card Effects */
+.caja-card-advanced {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-medium);
+  transition: all var(--transition-medium);
+  overflow: hidden;
+}
+
+.caja-card-advanced::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left var(--transition-slow);
+}
+
+.caja-card-advanced:hover::before {
+  left: 100%;
+}
+
+.caja-card-advanced:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-heavy), var(--shadow-glow);
+  animation: vault-open 0.6s ease-out;
+}
+
+/* Cash Flow Buttons */
+.caja-button-flow {
+  position: relative;
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: var(--border-radius-lg);
+  color: white;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-medium);
+  box-shadow: var(--shadow-medium);
+}
+
+.caja-button-flow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--secondary-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.caja-button-flow:hover::before {
+  opacity: 1;
+}
+
+.caja-button-flow:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-heavy);
+  animation: cash-register 0.3s ease-in-out;
+}
+
+.caja-button-flow:active {
+  transform: translateY(0);
+  transition: transform var(--transition-fast);
+}
+
+/* Money Counter Animation */
+.caja-money-counter {
+  font-size: 3rem;
+  font-weight: 800;
+  background: var(--primary-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: money-counter 3s ease-in-out infinite;
+}
+
+/* Cash Tab Advanced Effects */
+.caja-tab-advanced {
+  position: relative;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius-md);
+  transition: all var(--transition-medium);
+  overflow: hidden;
+}
+
+.caja-tab-advanced::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--primary-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.caja-tab-advanced[data-state="active"] {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+.caja-tab-advanced[data-state="active"]::before {
+  opacity: 0.1;
+}
+
+.caja-tab-advanced:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-light);
+  animation: cash-drawer 0.4s ease-in-out;
+}
+
+/* Receipt Animation */
+.caja-receipt-animation {
+  animation: receipt-print 1s ease-out forwards;
+}
+
+/* Balance Scale Effect */
+.caja-balance-scale {
+  animation: balance-scale 4s ease-in-out infinite;
+}
+
+/* Security Scan Effect */
+.caja-security-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.caja-security-scan::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.3), transparent);
+  animation: security-scan 3s ease-in-out infinite;
+}
+
+/* Report Generation Effect */
+.caja-report-generate {
+  animation: report-generate 0.8s ease-out forwards;
+}
+
+/* Coin Flip Animation */
+.caja-coin-flip {
+  animation: coin-flip 2s ease-in-out infinite;
+}
+
+/* Advanced Progress Bar */
+.caja-progress-advanced {
+  position: relative;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  height: 8px;
+}
+
+.caja-progress-fill {
+  height: 100%;
+  background: var(--primary-gradient);
+  border-radius: var(--border-radius-lg);
+  position: relative;
+  overflow: hidden;
+  transition: width 1s ease-out;
+}
+
+.caja-progress-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Cash Flow Visualization */
+.caja-flow-visualization {
+  position: relative;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+  border-radius: var(--border-radius-xl);
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.caja-flow-visualization::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="cash-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="%2310b981" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23cash-pattern)"/></svg>');
+  animation: cash-flow 8s linear infinite;
+}
+
+/* Dashboard Metrics */
+.caja-metric-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem;
+  transition: all var(--transition-medium);
+  overflow: hidden;
+}
+
+.caja-metric-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-heavy);
+}
+
+.caja-metric-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-gradient);
+  transform: scaleX(0);
+  transition: transform var(--transition-medium);
+}
+
+.caja-metric-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Testimonial 3D Effect */
+.caja-testimonial-3d {
+  perspective: 1000px;
+  transition: transform var(--transition-medium);
+}
+
+.caja-testimonial-3d:hover {
+  transform: rotateY(5deg) rotateX(5deg);
+}
+
+.caja-testimonial-3d .card-content {
+  transform-style: preserve-3d;
+  transition: transform var(--transition-medium);
+}
+
+.caja-testimonial-3d:hover .card-content {
+  transform: translateZ(20px);
+}
+
+/* Scroll Animations */
+.caja-scroll-reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.caja-scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.caja-scroll-reveal.revealed:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.caja-scroll-reveal.revealed:nth-child(2) {
+  transition-delay: 0.2s;
+}
+.caja-scroll-reveal.revealed:nth-child(3) {
+  transition-delay: 0.3s;
+}
+.caja-scroll-reveal.revealed:nth-child(4) {
+  transition-delay: 0.4s;
+}
+
+/* Liquid Button Effect */
+.caja-liquid-button {
+  position: relative;
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: var(--border-radius-lg);
+  color: white;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-medium);
+}
+
+.caja-liquid-button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.caja-liquid-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Magnetic Effect */
+.caja-magnetic {
+  transition: transform var(--transition-fast);
+}
+
+.caja-magnetic:hover {
+  transform: translate(var(--mouse-x, 0), var(--mouse-y, 0));
+}
+
+/* Loading States */
+.caja-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--border-radius-md);
+}
+
+/* Responsive Animations */
+@media (max-width: 768px) {
+  .caja-card-advanced:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  .caja-button-flow:hover {
+    transform: translateY(-1px);
+  }
+
+  .floating-cash-particles {
+    display: none;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .caja-card-advanced {
+    border: 2px solid #000;
+    background: #fff;
+  }
+
+  .caja-button-flow {
+    background: #000;
+    color: #fff;
+    border: 2px solid #fff;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .caja-hero-background,
+  .floating-cash-particles,
+  .caja-card-advanced::before {
+    display: none !important;
+  }
+
+  .caja-card-advanced {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .caja-card-advanced {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+
+  .caja-metric-card {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+}
+
+/* Custom Scrollbar */
+.caja-custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.caja-custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: var(--border-radius-sm);
+}
+
+.caja-custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--primary-gradient);
+  border-radius: var(--border-radius-sm);
+}
+
+.caja-custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-gradient);
+}

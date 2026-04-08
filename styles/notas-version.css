@@ -1,0 +1,57 @@
+/* Estilos para las notas de versión */
+
+.prose h2 {
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.prose ul {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding-left: 1.5em;
+  list-style-type: disc;
+}
+
+.prose li {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.prose p {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  line-height: 1.6;
+}
+
+/* Animaciones para los acordeones */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.accordion-content.open {
+  max-height: 2000px;
+  transition: max-height 0.5s ease-in;
+}
+
+/* Estilos para los enlaces de navegación */
+.version-nav-link {
+  transition: all 0.2s ease;
+}
+
+.version-nav-link:hover {
+  transform: translateX(-3px);
+}
+
+.version-nav-link-next:hover {
+  transform: translateX(3px);
+}
