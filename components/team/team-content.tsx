@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion, useAnimation, AnimatePresence } from "framer-motion"
 import { useInView } from "react-intersection-observer"
-import { Linkedin, Mail, ChevronRight } from "lucide-react"
+import { ExternalLink, Mail, ChevronRight } from "lucide-react"
 import { traducciones } from "@/utils/translations"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -364,7 +364,7 @@ export default function TeamContent() {
                                 whileHover={{ scale: 1.2, rotate: 5 }}
                                 whileTap={{ scale: 0.9 }}
                               >
-                                <Linkedin size={18} />
+                                <ExternalLink size={18} />
                               </motion.a>
                               <motion.a
                                 href={`mailto:${member.email}`}
